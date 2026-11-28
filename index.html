@@ -1,0 +1,3935 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enfoque Socioreconstruccionista | Currículum Educacional</title>
+
+    <style>
+        /* ==================================================
+           01. IDENTIDAD VISUAL
+        ================================================== */
+
+        :root {
+            --fondo: #0F172A;
+            --tarjeta: #1E293B;
+            --tarjeta-clara: #29364B;
+            --blanco: #F8FAFC;
+            --texto: #E2E8F0;
+            --secundario: #94A3B8;
+            --naranja: #F97316;
+            --verde: #10B981;
+            --borde: #334155;
+            --azul: #38BDF8;
+            --radio: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #050914;
+            color: var(--blanco);
+            overflow: hidden;
+        }
+
+        button,
+        select,
+        a {
+            font-family: inherit;
+        }
+
+        button,
+        select {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--naranja);
+            outline-offset: 5px;
+        }
+
+        a {
+            color: var(--azul);
+        }
+
+        /* ==================================================
+           02. ESCENARIO PANORÁMICO 16:9
+        ================================================== */
+
+        #viewport {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #presentation {
+            position: absolute;
+            width: 1600px;
+            height: 900px;
+            transform-origin: center center;
+            background:
+                radial-gradient(
+                    ellipse at 95% 0%,
+                    rgba(16, 185, 129, 0.09),
+                    transparent 38%
+                ),
+                radial-gradient(
+                    ellipse at 0% 100%,
+                    rgba(249, 115, 22, 0.07),
+                    transparent 35%
+                ),
+                var(--fondo);
+            overflow: hidden;
+        }
+
+        .progress-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 7px;
+            background: var(--borde);
+            z-index: 100;
+        }
+
+        #progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(
+                90deg,
+                var(--naranja),
+                var(--verde)
+            );
+            transition: width 0.35s ease;
+        }
+
+        /* ==================================================
+           03. ENCABEZADO
+        ================================================== */
+
+        .topbar {
+            position: absolute;
+            top: 7px;
+            left: 0;
+            right: 0;
+            height: 78px;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--borde);
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--naranja);
+            color: var(--fondo);
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-text strong {
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .brand-text small {
+            display: block;
+            margin-top: 4px;
+            font-size: 14px;
+            color: var(--secundario);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #sectionSelect {
+            width: 270px;
+            height: 42px;
+            color: var(--blanco);
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 16px;
+        }
+
+        .icon-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--tarjeta);
+            color: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .icon-button:hover {
+            background: var(--tarjeta-clara);
+            border-color: var(--verde);
+        }
+
+        /* ==================================================
+           04. DIAPOSITIVAS
+        ================================================== */
+
+        #slide {
+            position: absolute;
+            inset: 85px 0 86px;
+            padding: 34px 48px;
+        }
+
+        .slide-layout {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 36px;
+            align-items: stretch;
+            animation: entrada 0.35s ease;
+        }
+
+        @keyframes entrada {
+            from {
+                opacity: 0;
+                transform: translateX(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            min-height: 0;
+            gap: 18px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--naranja);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 30px;
+            height: 3px;
+            background: var(--naranja);
+            border-radius: 5px;
+        }
+
+        h1 {
+            font-size: 51px;
+            line-height: 1.1;
+            letter-spacing: -1.7px;
+            font-weight: 750;
+        }
+
+        .subtitle {
+            color: var(--secundario);
+            font-size: 24px;
+            line-height: 1.4;
+        }
+
+        .accent {
+            color: var(--naranja);
+        }
+
+        .green {
+            color: var(--verde);
+        }
+
+        .cards {
+            display: grid;
+            gap: 10px;
+        }
+
+        .idea {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: rgba(30, 41, 59, 0.88);
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            padding: 14px 17px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .idea:hover {
+            border-color: var(--verde);
+            background: var(--tarjeta-clara);
+        }
+
+        .idea-icon {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            border-radius: 11px;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--verde);
+            display: grid;
+            place-items: center;
+        }
+
+        .idea strong {
+            display: block;
+            font-size: 23px;
+            color: var(--blanco);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .idea p {
+            color: var(--texto);
+            font-size: 21px;
+            line-height: 1.3;
+        }
+
+        /* ==================================================
+           05. IMÁGENES
+        ================================================== */
+
+        .visual {
+            position: relative;
+            height: 100%;
+            min-width: 0;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            background:
+                radial-gradient(
+                    circle at 75% 25%,
+                    rgba(16, 185, 129, 0.22),
+                    transparent 45%
+                ),
+                var(--tarjeta);
+        }
+
+        .visual img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            inset: 0;
+        }
+
+        .visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(15, 23, 42, 0.06) 0%,
+                transparent 35%,
+                rgba(15, 23, 42, 0.96) 100%
+            );
+            pointer-events: none;
+        }
+
+        .visual-label {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            z-index: 2;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.86);
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .visual-caption {
+            position: absolute;
+            bottom: 28px;
+            left: 30px;
+            right: 30px;
+            z-index: 2;
+        }
+
+        .visual-caption strong {
+            display: block;
+            font-size: 35px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .visual-caption p {
+            color: #CBD5E1;
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .photo-credit {
+            position: absolute;
+            bottom: 8px;
+            right: 13px;
+            color: #CBD5E1;
+            font-size: 11px;
+            z-index: 3;
+        }
+
+        .image-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--verde);
+        }
+
+        .image-fallback svg {
+            width: 170px;
+            height: 170px;
+            opacity: 0.25;
+        }
+
+        /* ==================================================
+           06. PORTADA
+        ================================================== */
+
+        .cover h1 {
+            font-size: 70px;
+            line-height: 1.04;
+            letter-spacing: -3px;
+        }
+
+        .cover .subtitle {
+            font-size: 29px;
+        }
+
+        .cover-meta {
+            padding: 22px 0;
+            border-top: 1px solid var(--borde);
+            color: var(--texto);
+            font-size: 21px;
+            line-height: 1.65;
+        }
+
+        .cover-meta span {
+            color: var(--secundario);
+            font-size: 17px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            padding: 9px 14px;
+            border-radius: 7px;
+            background: rgba(249, 115, 22, 0.10);
+            color: #FDBA74;
+            border: 1px solid rgba(249, 115, 22, 0.32);
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        /* ==================================================
+           07. DINÁMICAS Y TARJETAS REVELABLES
+        ================================================== */
+
+        .debate .eyebrow {
+            color: var(--verde);
+        }
+
+        .debate .eyebrow::before {
+            background: var(--verde);
+        }
+
+        .debate h1 {
+            font-size: 57px;
+        }
+
+        .debate .idea {
+            border-left: 4px solid var(--verde);
+        }
+
+        .reveal-button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px dashed var(--naranja);
+            background: rgba(249, 115, 22, 0.08);
+            color: #FDBA74;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 21px;
+            font-weight: 650;
+            transition: 0.2s;
+        }
+
+        .reveal-button:hover {
+            background: rgba(249, 115, 22, 0.18);
+        }
+
+        .reveal-content {
+            display: none;
+            padding: 15px 18px;
+            margin-top: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--texto);
+            font-size: 21px;
+            line-height: 1.45;
+        }
+
+        .reveal-content.open {
+            display: block;
+            animation: entrada 0.25s ease;
+        }
+
+        .reveal-content strong {
+            color: var(--verde);
+        }
+
+        .duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 15px;
+            width: fit-content;
+            background: rgba(16, 185, 129, 0.13);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 10px;
+            color: #6EE7B7;
+            font-size: 18px;
+            font-weight: 650;
+        }
+
+        /* ==================================================
+           08. VIDEOS Y FUENTES
+        ================================================== */
+
+        .video-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 20px;
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            background: var(--tarjeta);
+            color: var(--blanco);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .video-card:hover {
+            border-color: var(--naranja);
+            transform: translateY(-2px);
+            background: var(--tarjeta-clara);
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            flex: 0 0 60px;
+            background: #DC2626;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            color: white;
+        }
+
+        .video-card strong {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .video-card p {
+            font-size: 19px;
+            color: var(--secundario);
+        }
+
+        .source-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .source-links a {
+            font-size: 16px;
+            text-decoration: none;
+            border-bottom: 1px solid var(--azul);
+            padding-bottom: 3px;
+        }
+
+        .source-note {
+            font-size: 15px;
+            line-height: 1.4;
+            color: var(--secundario);
+        }
+
+        /* ==================================================
+           09. MAPA DE SÍNTESIS
+        ================================================== */
+
+        .synthesis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .synthesis-item {
+            padding: 16px;
+            border-radius: 13px;
+            border: 1px solid var(--borde);
+            background: var(--tarjeta);
+        }
+
+        .synthesis-item span {
+            color: var(--verde);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .synthesis-item p {
+            font-size: 21px;
+            margin-top: 6px;
+            line-height: 1.3;
+        }
+
+        /* ==================================================
+           10. NAVEGACIÓN INFERIOR
+        ================================================== */
+
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 86px;
+            border-top: 1px solid var(--borde);
+            background: rgba(15, 23, 42, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            z-index: 30;
+        }
+
+        .slide-status {
+            min-width: 290px;
+        }
+
+        #counter {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        #presenter {
+            display: block;
+            color: var(--secundario);
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .timer-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #timerDisplay {
+            font-size: 30px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--verde);
+        }
+
+        #timerDisplay.over {
+            color: var(--naranja);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-button {
+            height: 49px;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 11px;
+            border: 1px solid var(--borde);
+            background: var(--tarjeta);
+            color: var(--blanco);
+            font-size: 18px;
+            font-weight: 650;
+            transition: 0.2s;
+        }
+
+        .nav-button.primary {
+            background: var(--naranja);
+            color: var(--fondo);
+            border-color: var(--naranja);
+        }
+
+        .nav-button:hover:not(:disabled) {
+            filter: brightness(1.15);
+        }
+
+        .nav-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.32;
+        }
+
+        /* ==================================================
+           11. VENTANAS MODALES
+        ================================================== */
+
+        .modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.87);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 55px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-panel {
+            width: 1050px;
+            max-height: 750px;
+            padding: 35px;
+            border: 1px solid var(--borde);
+            background: var(--fondo);
+            border-radius: 24px;
+            overflow: auto;
+        }
+
+        .modal-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-heading h2 {
+            font-size: 36px;
+        }
+
+        .modal-panel p {
+            font-size: 23px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--texto);
+        }
+
+        .index-item {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+            padding: 15px 18px;
+            color: var(--texto);
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .index-item:hover,
+        .index-item.active {
+            border-color: var(--verde);
+        }
+
+        .index-number {
+            color: var(--verde);
+            font-weight: 700;
+            min-width: 42px;
+        }
+
+        .keyboard {
+            padding: 5px 10px;
+            border: 1px solid var(--borde);
+            background: var(--tarjeta);
+            border-radius: 5px;
+            color: var(--verde);
+        }
+
+        /* ==================================================
+           12. ACCESIBILIDAD
+        ================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--borde);
+            border-radius: 10px;
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+/* Limpieza visual de la presentación */
+
+.debate .eyebrow,
+.debate .duration,
+#presenter {
+    display: none !important;
+}
+    </style>
+</head>
+
+<body>
+
+<div id="viewport">
+
+    <main id="presentation" aria-label="Presentación universitaria">
+
+        <div class="progress-track">
+            <div id="progress"></div>
+        </div>
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-icon" id="brandIcon"></div>
+
+                <div class="brand-text">
+                    <strong>CURRÍCULUM EDUCACIONAL</strong>
+                    <small>Universidad Castro Carazo · Costa Rica</small>
+                </div>
+
+            </div>
+
+            <div class="top-actions">
+
+                <select id="sectionSelect" aria-label="Ir a una sección">
+                </select>
+
+                <button class="icon-button" id="indexButton">
+                    Índice
+                </button>
+
+                <button class="icon-button" id="notesButton">
+                    Guion
+                </button>
+
+                <button class="icon-button" id="fullscreenButton">
+                    Pantalla completa
+                </button>
+
+            </div>
+
+        </header>
+
+        <section id="slide" aria-live="polite"></section>
+
+        <footer class="bottom-bar">
+
+            <div class="slide-status">
+
+                <div id="counter"></div>
+                <span id="presenter"></span>
+
+            </div>
+
+            <div class="timer-area">
+
+                <span id="timerDisplay">01:00</span>
+
+                <button class="icon-button" id="timerButton">
+                    Iniciar
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="resetTimer"
+                    title="Reiniciar temporizador"
+                    aria-label="Reiniciar temporizador">
+                    ↻
+                </button>
+
+            </div>
+
+            <div class="nav-buttons">
+
+                <button class="nav-button" id="previousButton">
+                    ← Anterior
+                </button>
+
+                <button class="nav-button primary" id="nextButton">
+                    Siguiente →
+                </button>
+
+            </div>
+
+        </footer>
+
+        <!-- Índice completo -->
+
+        <div class="modal" id="indexModal">
+
+            <div class="modal-panel">
+
+                <div class="modal-heading">
+                    <h2>Índice de la exposición</h2>
+
+                    <button
+                        class="icon-button"
+                        data-close="indexModal">
+                        Cerrar ✕
+                    </button>
+                </div>
+
+                <div id="indexList"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Guion de apoyo para los expositores -->
+
+        <div class="modal" id="notesModal">
+
+            <div class="modal-panel">
+
+                <div class="modal-heading">
+
+                    <h2>Guion del expositor</h2>
+
+                    <button
+                        class="icon-button"
+                        data-close="notesModal">
+                        Cerrar ✕
+                    </button>
+
+                </div>
+
+                <div id="notesContent"></div>
+
+                <p style="color:var(--secundario);font-size:17px">
+                    Importante: si comparte toda la pantalla o la ventana
+                    del navegador en Teams, este guion también será visible
+                    para los participantes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+    "use strict";
+
+    /* ==================================================
+       13. ÍCONOS SVG INTEGRADOS
+       No requieren bibliotecas externas.
+    ================================================== */
+
+    const icons = {
+
+        book: `
+            <path d="M12 7v14"/>
+            <path d="M3 5c4-2 7-1 9 2 2-3 5-4 9-2v14c-4-2-7-1-9 2-2-3-5-4-9-2z"/>
+        `,
+
+        people: `
+            <circle cx="9" cy="7" r="3"/>
+            <path d="M3 21v-4a6 6 0 0 1 12 0v4"/>
+            <path d="M16 4a3 3 0 0 1 0 6"/>
+            <path d="M18 13a5 5 0 0 1 3 5v3"/>
+        `,
+
+        target: `
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="12" cy="12" r="1.5"/>
+        `,
+
+        brain: `
+            <path d="M12 5a4 4 0 0 0-7-1 4 4 0 0 0-2 7 4 4 0 0 0 2 7 4 4 0 0 0 7 1z"/>
+            <path d="M12 5a4 4 0 0 1 7-1 4 4 0 0 1 2 7 4 4 0 0 1-2 7 4 4 0 0 1-7 1z"/>
+            <path d="M7 9l5 3 5-3"/>
+        `,
+
+        chat: `
+            <path d="M21 11a9 9 0 0 1-9 9H3l2-4a9 9 0 1 1 16-5z"/>
+            <path d="M7 10h10M7 14h6"/>
+        `,
+
+        globe: `
+            <circle cx="12" cy="12" r="10"/>
+            <ellipse cx="12" cy="12" rx="4" ry="10"/>
+            <path d="M2 12h20M4 6h16M4 18h16"/>
+        `,
+
+        check: `
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m7 12 3 3 7-7"/>
+        `,
+
+        shield: `
+            <path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/>
+            <path d="m8 12 3 3 5-6"/>
+        `,
+
+        computer: `
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M12 17v4M7 21h10"/>
+        `,
+
+        search: `
+            <circle cx="10" cy="10" r="6"/>
+            <path d="m15 15 6 6"/>
+        `,
+
+        chart: `
+            <path d="M3 3v18h18"/>
+            <path d="M7 17v-5M12 17V7M17 17V4"/>
+        `,
+
+        leaf: `
+            <path d="M20 3C5 3 2 9 5 16s15 7 15-13z"/>
+            <path d="M3 22 15 10"/>
+        `,
+
+        heart: `
+            <path d="M20 5a5 5 0 0 0-8 2 5 5 0 0 0-8-2c-5 6 2 11 8 16 6-5 13-10 8-16z"/>
+        `,
+
+        clock: `
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 6v6l4 2"/>
+        `,
+
+        balance: `
+            <path d="M12 3v18M5 21h14M3 6h18"/>
+            <path d="m5 6-4 8h8zM19 6l-4 8h8z"/>
+        `,
+
+        light: `
+            <path d="M8 16a7 7 0 1 1 8 0l-1 3H9z"/>
+            <path d="M9 22h6M9 19h6"/>
+        `,
+
+        network: `
+            <circle cx="12" cy="4" r="3"/>
+            <circle cx="4" cy="19" r="3"/>
+            <circle cx="20" cy="19" r="3"/>
+            <path d="M12 7v5M4 16v-4h16v4"/>
+        `,
+
+        mic: `
+            <rect x="9" y="2" width="6" height="13" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>
+        `,
+
+        file: `
+            <path d="M5 2h10l5 5v15H5z"/>
+            <path d="M15 2v6h5M8 12h9M8 16h9"/>
+        `,
+
+        play: `
+            <path d="m8 4 14 8-14 8z" fill="currentColor" stroke="none"/>
+        `,
+
+        arrow: `
+            <path d="M4 12h16m-6-6 6 6-6 6"/>
+        `,
+
+        flag: `
+            <path d="M4 22V3c6-5 10 5 16 0v12c-6 5-10-5-16 0"/>
+        `
+
+    };
+
+    function svg(name, size = 25) {
+
+        return `
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="${size}"
+                height="${size}"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                ${icons[name] || icons.book}
+            </svg>
+        `;
+    }
+
+    /* ==================================================
+       14. BANCO DE IMÁGENES
+
+       Fotografías ilustrativas de Unsplash.
+       No representan necesariamente instituciones de CR
+       ni personas vinculadas con los hechos analizados.
+
+       Las URLs provienen de fotografías identificadas
+       y recursos conocidos de Unsplash. La disponibilidad
+       del CDN no pudo comprobarse en todos los casos.
+
+       Si falla Internet, se conserva un respaldo SVG
+       sin afectar la navegación ni el contenido.
+    ================================================== */
+
+    const photos = {
+
+        costaRica: {
+            id: "1745208098930-cf0cf811aa07",
+            alt: "Paisaje del volcán Arenal, Costa Rica",
+            credit: "Abhi Verma / Unsplash"
+        },
+
+        journalism: {
+            id: "1759659334772-c3a05b8178e9",
+            alt: "Entrevista periodística ilustrativa",
+            credit: "Thiago Zanutigh / Unsplash"
+        },
+
+        university: {
+            id: "1523580494863-6f3031224c94",
+            alt: "Estudiantes en un entorno universitario",
+            credit: "Unsplash"
+        },
+
+        classroom: {
+            id: "1509062522246-3755977927d7",
+            alt: "Estudiantes participando en un aula",
+            credit: "Unsplash"
+        },
+
+        teamwork: {
+            id: "1522202176988-66273c2fd55f",
+            alt: "Personas trabajando colaborativamente",
+            credit: "Unsplash"
+        },
+
+        education: {
+            id: "1546410531-bb4caa6b424d",
+            alt: "Entorno educativo",
+            credit: "Unsplash"
+        },
+
+        technology: {
+            id: "1569693799105-4eb645d89aea",
+            alt: "Computadora con herramientas de programación",
+            credit: "Dawit / Unsplash"
+        },
+
+        research: {
+            id: "1454165804606-c3d57bc86b40",
+            alt: "Equipo analizando información y documentos",
+            credit: "Unsplash"
+        },
+
+        environment: {
+            id: "1546624666-b8a2921c192f",
+            alt: "Bosque como representación del entorno natural",
+            credit: "Unsplash"
+        },
+
+        dialogue: {
+            id: "1591522811280-a8759970b03f",
+            alt: "Actividad de aprendizaje colaborativo",
+            credit: "Unsplash"
+        }
+
+    };
+
+    /* ==================================================
+       15. FUENTES CONSULTADAS
+
+       Se conserva como base el contenido de la
+       investigación anterior y el material del profesor.
+
+       El caso periodístico se verificó por separado.
+
+       Los dos videos fueron proporcionados por el usuario.
+       No fue posible comprobar su contenido ni duración.
+       Se incluyen como material complementario, sin
+       atribuirles afirmaciones teóricas no verificadas.
+    ================================================== */
+
+    const sources = {
+
+        uned: {
+            label: "UNED · Enfoques curriculares",
+            url: "https://multimedia.uned.ac.cr/pem/libros/guia-pace-planes-estudio/back-matter/anexo-4-enfoques-curriculares/"
+        },
+
+        dewey: {
+            label: "Dewey (1916)",
+            url: "https://www.gutenberg.org/ebooks/852"
+        },
+
+        counts: {
+            label: "Counts (1932)",
+            url: "https://blogs.ubc.ca/ewayne/files/2009/02/counts_001.pdf"
+        },
+
+        brameld: {
+            label: "Brameld (1956)",
+            url: "https://books.google.com/books/about/Toward_a_Reconstructed_Philosophy_of_Edu.html?id=FawLAQAAIAAJ"
+        },
+
+        brameld1975: {
+            label: "Brameld (1975)",
+            url: "https://cmapsconverted.ihmc.us/rid%3D1H9QCV429-9BRR1T-H3X/Background.pdf"
+        },
+
+        freire: {
+            label: "Freire · Pedagogía del oprimido",
+            url: "https://perio.unlp.edu.ar/catedras/ecal/wp-content/uploads/sites/197/2021/05/02._freire_paulo_-_pedagogia_del_oprimido.pdf"
+        },
+
+        policy: {
+            label: "MEP · Política educativa",
+            url: "https://www.mep.go.cr/transparencia-institucional/planes-institucionales/pol%C3%ADtica%20educativa"
+        },
+
+        curriculum: {
+            label: "MEP · Política curricular",
+            url: "https://www.mep.go.cr/transparencia-institucional/planes-institucionales/politica-curricular"
+        },
+
+        reac: {
+            label: "MEP · REAC 2026",
+            url: "https://www.mep.go.cr/sites/default/files/2026-05/ReglamentoEvalAprendizajesConducta.pdf"
+        },
+
+        educationReport: {
+            label: "Estado de la Educación 2025",
+            url: "https://estadonacion.or.cr/?informes=informe-2025-3"
+        },
+
+        coexistence: {
+            label: "MEP · Programa Convivir",
+            url: "https://www.mep.go.cr/programas-proyectos/programa-convivir"
+        },
+
+        technical: {
+            label: "MEP · Educación Técnica Profesional",
+            url: "https://www.mep.go.cr/noticias/nuevos-programas-estudio-renuevan-oferta-educacion-tecnica-profesional-pais"
+        },
+
+        unesco: {
+            label: "UNESCO · Caso Camilo Rodríguez",
+            url: "https://www.unesco.org/es/articles/el-director-general-de-la-unesco-condena-el-asesinato-del-periodista-camilo-rodriguez-chaverri-en"
+        },
+
+        teletica: {
+            label: "Teletica · 16 de noviembre de 2026",
+            url: "https://www.teletica.com/sucesos/periodista-cam-rodriguez-asesinado-a-tiros_421263"
+        },
+
+        investigation: {
+            label: "La Nación · Líneas de investigación",
+            url: "https://www.nacion.com/sucesos/fiscalia-investiga-posibles-vinculos-del-homicidio/3LWVJ2GEU5D2ZAOQRKKSEAFBYQ/story/"
+        },
+
+        schiro: {
+            label: "Schiro · Curriculum Theory",
+            url: "https://us2.sagepub.com/en-us/nam/curriculum-theory/book234465"
+        },
+
+        taber: {
+            label: "Taber · Educational Constructivism",
+            url: "https://doi.org/10.3390/encyclopedia4040100"
+        }
+
+    };
+
+    /* ==================================================
+       16. CONFIGURACIÓN ACADÉMICA
+
+       Editar los nombres de los compañeros cuando
+       se encuentren disponibles.
+    ================================================== */
+
+    const config = {
+
+        university: "Universidad Castro Carazo",
+
+    career:
+        "Licenciatura en Ciencias de la Educación con énfasis en Docencia",
+
+    course: "Currículum Educacional",
+
+    professor: "Mario Alonso Zamora Gamboa",
+
+    presenter1: "Daniel Tijerino Cerón",
+
+    presenter2: "Jeison Daniel Fernández Rojas",
+
+    presenter3: "Susana María Jiménez Méndez",
+
+    totalMinutes: 60
+
+    };
+
+    /* ==================================================
+       17. CONTENIDO COMPLETO DE LA PRESENTACIÓN
+
+       Las duraciones están expresadas en minutos.
+       El recorrido principal suma 60 minutos.
+
+       Las referencias complementarias tienen duración 0
+       y pueden consultarse al finalizar.
+    ================================================== */
+
+    const slides = [
+
+        /* ----------------------------------------------
+           APERTURA
+        ---------------------------------------------- */
+
+        {
+            section: "Apertura",
+            type: "cover",
+            title: "Enfoque curricular <span class='accent'>socioreconstruccionista</span>",
+            subtitle:
+                "La educación como herramienta de transformación social y cultural de Costa Rica.",
+            photo: "costaRica",
+            caption: "Educar para transformar.",
+            description:
+                "Conocimiento, participación democrática y compromiso ciudadano.",
+            minutes: 1,
+            presenter: 1,
+            notes:
+                "Saludar a los compañeros y al profesor. Presentar el tema y explicar que durante la exposición no solamente estudiaremos una teoría curricular, sino que reflexionaremos sobre cómo podemos aplicarla desde nuestras propias áreas docentes en Costa Rica."
+        },
+
+        {
+            section: "Apertura",
+            title: "Una realidad que nos interpela",
+            subtitle: "Costa Rica · 16 de noviembre de 2026",
+            photo: "journalism",
+            caption: "Libertad de expresión",
+            description:
+                "El periodismo, la democracia y la responsabilidad ciudadana.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "mic",
+                    "Camilo Rodríguez Chaverri",
+                    "Periodista costarricense asesinado en Santo Domingo de Heredia."
+                ],
+                [
+                    "file",
+                    "Denuncias públicas",
+                    "Había denunciado presuntos vínculos con el narcotráfico y la corrupción."
+                ],
+                [
+                    "search",
+                    "Investigación",
+                    "La relación entre sus denuncias y el crimen no debe darse por demostrada."
+                ]
+            ],
+            sourceKeys: ["unesco", "teletica", "investigation"],
+            notes:
+                "Presentar el caso con respeto hacia la víctima y sus familiares. Diferenciar los hechos confirmados de las hipótesis. No utilizar imágenes violentas ni atribuir responsabilidades no demostradas. Introducir la reflexión sobre libertad de expresión, seguridad, pensamiento crítico y educación."
+        },
+
+        {
+            section: "Apertura",
+            type: "debate",
+            title: "¿Qué puede hacer la educación?",
+            subtitle: "Participación inicial en Microsoft Teams",
+            photo: "dialogue",
+            caption: "Escuchar, pensar y participar.",
+            minutes: 2,
+            presenter: 1,
+            items: [
+                [
+                    "chat",
+                    "Pregunta 1",
+                    "¿Qué papel tiene la educación frente a la violencia y la inseguridad?"
+                ],
+                [
+                    "brain",
+                    "Pregunta 2",
+                    "¿Estamos formando estudiantes capaces de cuestionar su realidad?"
+                ],
+                [
+                    "shield",
+                    "Pregunta 3",
+                    "¿Cómo podemos promover la libertad de expresión desde el aula?"
+                ]
+            ],
+            reveal: {
+                title: "Revelar reflexión de apertura",
+                text:
+                    "La escuela no puede resolver por sí sola los problemas del país, pero sí puede formar ciudadanos críticos, responsables y comprometidos con su comunidad."
+            },
+            notes:
+                "Solicitar que dos o tres compañeros respondan por el micrófono o mediante el chat. Evitar convertir la discusión en un debate partidista. Conectar las respuestas con la responsabilidad social de la educación."
+        },
+
+        /* ----------------------------------------------
+           EJE 1. CONCEPTO
+        ---------------------------------------------- */
+
+        {
+            section: "1. Concepto",
+            title: "¿Qué es el socioreconstruccionismo?",
+            subtitle: "La sociedad como punto de partida del currículo.",
+            photo: "teamwork",
+            caption: "Conocer para transformar.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "globe",
+                    "Realidad sociocultural",
+                    "El estudiante comprende el entorno del que forma parte."
+                ],
+                [
+                    "brain",
+                    "Reflexión crítica",
+                    "Analiza las causas de las problemáticas sociales."
+                ],
+                [
+                    "target",
+                    "Transformación",
+                    "Aplica los conocimientos para mejorar su comunidad."
+                ]
+            ],
+            sourceKeys: ["uned"],
+            notes:
+                "Explicar que el socioreconstruccionismo no elimina los contenidos académicos. Propone utilizarlos para comprender y atender las necesidades de la sociedad. La educación es un proceso individual y colectivo."
+        },
+
+        {
+            section: "1. Concepto",
+            title: "Fundamentos del enfoque",
+            subtitle: "El material del profesor identifica diferentes perspectivas.",
+            photo: "research",
+            caption: "Una mirada integral de la sociedad.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "network",
+                    "Funcionalismo y estructuralismo",
+                    "La sociedad como sistema de relaciones e instituciones."
+                ],
+                [
+                    "balance",
+                    "Liberalismo y economía política",
+                    "Libertad, oportunidades y condiciones económicas."
+                ],
+                [
+                    "people",
+                    "Estructuralismo antropológico",
+                    "Comprensión de las culturas y relaciones sociales."
+                ],
+                [
+                    "computer",
+                    "Cibernética social",
+                    "Interrelaciones, comunicación y retroalimentación."
+                ]
+            ],
+            notes:
+                "Estos fundamentos aparecen en las diapositivas 3 y 4 del profesor. Explicar que no constituyen una doctrina idéntica. Algunas perspectivas permiten entender cómo funciona la sociedad, mientras otras ayudan a cuestionar y transformar sus estructuras."
+        },
+
+        {
+            section: "1. Concepto",
+            title: "Antecedentes y representantes",
+            subtitle: "De la educación democrática a la transformación social.",
+            photo: "education",
+            caption: "Una tradición de cambio educativo.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "book",
+                    "John Dewey · 1916",
+                    "Antecedente: experiencia educativa y democracia."
+                ],
+                [
+                    "people",
+                    "George S. Counts · 1932",
+                    "La responsabilidad social de la escuela."
+                ],
+                [
+                    "globe",
+                    "Theodore Brameld · 1956",
+                    "Sistematización de la filosofía reconstruccionista."
+                ],
+                [
+                    "chat",
+                    "Paulo Freire · 1970",
+                    "Corriente afín: diálogo y conciencia crítica."
+                ]
+            ],
+            sourceKeys: ["dewey", "counts", "brameld", "freire"],
+            notes:
+                "Relacionar el surgimiento del reconstruccionismo con las desigualdades sociales, la industrialización y la Gran Depresión. Aclarar que Dewey es un antecedente, Counts y Brameld son representantes centrales, y Freire desarrolla una tradición pedagógica diferente pero relacionada."
+        },
+
+        {
+            section: "1. Concepto",
+            type: "videos",
+            title: "Comprendamos el concepto",
+            subtitle: "Recursos audiovisuales complementarios",
+            photo: "university",
+            caption: "Observar, relacionar y reflexionar.",
+            description:
+                "¿Qué relación encontramos entre los videos y el enfoque estudiado?",
+            minutes: 4,
+            presenter: 1,
+            videos: [
+                {
+                    title: "Video 1",
+                    url: "https://www.youtube.com/watch?v=ztPkJ1WxhUg",
+                    text: "Abrir recurso audiovisual en YouTube"
+                },
+                {
+                    title: "Video 2",
+                    url: "https://www.youtube.com/watch?v=WHVV-0qb5qk",
+                    text: "Abrir recurso audiovisual en YouTube"
+                }
+            ],
+            notes:
+                "Revisar previamente ambos videos para seleccionar fragmentos que en conjunto no superen cuatro minutos. No se ha comprobado su contenido ni duración. El segundo enlace aparece asociado a materiales sobre socioconstructivismo, por lo que conviene distinguirlo del socioreconstruccionismo. En Teams, activar la opción Incluir sonido del equipo antes de reproducir los videos. Los enlaces se abren en otra pestaña."
+        },
+
+        {
+            section: "1. Concepto",
+            type: "debate",
+            title: "¿Enseñar contenidos o transformar realidades?",
+            photo: "classroom",
+            caption: "El conocimiento tiene una finalidad.",
+            minutes: 2,
+            presenter: 1,
+            items: [
+                [
+                    "chat",
+                    "Reflexionemos",
+                    "¿Qué diferencia existe entre aprender un contenido y utilizarlo para mejorar una situación social?"
+                ],
+                [
+                    "computer",
+                    "Ejemplo",
+                    "¿Cómo podríamos utilizar Excel para estudiar una necesidad de nuestra comunidad?"
+                ]
+            ],
+            reveal: {
+                title: "Revelar ejemplo práctico",
+                text:
+                    "Aplicar SUMA, PROMEDIO y CONTAR.SI para analizar datos anónimos sobre acceso a Internet y proponer alternativas ante la brecha digital."
+            },
+            notes:
+                "Solicitar ejemplos de diferentes especialidades docentes. Resaltar que Excel es el contenido académico, mientras que la identificación de una desigualdad es la finalidad social del aprendizaje."
+        },
+
+        /* ----------------------------------------------
+           EJE 2. CARACTERÍSTICAS
+        ---------------------------------------------- */
+
+        {
+            section: "2. Características",
+            title: "Aprender desde nuestra realidad",
+            photo: "classroom",
+            caption: "Un currículo contextualizado.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "globe",
+                    "Contextualización",
+                    "Relacionar los contenidos con las necesidades comunitarias."
+                ],
+                [
+                    "brain",
+                    "Pensamiento crítico",
+                    "Cuestionar información, investigar y argumentar."
+                ],
+                [
+                    "chat",
+                    "Participación democrática",
+                    "Dialogar, escuchar y construir acuerdos."
+                ]
+            ],
+            notes:
+                "Ejemplificar mediante un colegio rural que estudia el manejo de residuos o las dificultades de conectividad. Explicar que el estudiante no se limita a conocer un problema: investiga sus causas y propone alternativas."
+        },
+
+        {
+            section: "2. Características",
+            title: "Inclusión, equidad y justicia social",
+            photo: "people" in photos ? "people" : "teamwork",
+            caption: "Distintas necesidades, oportunidades reales.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "people",
+                    "Inclusión",
+                    "Todas las personas deben participar en el aprendizaje."
+                ],
+                [
+                    "balance",
+                    "Equidad",
+                    "Brindar apoyos según las necesidades de cada estudiante."
+                ],
+                [
+                    "shield",
+                    "Justicia social",
+                    "Identificar y reducir las barreras que generan desigualdad."
+                ]
+            ],
+            reveal: {
+                title: "Revelar ejemplo costarricense",
+                text:
+                    "Habilitar el laboratorio y materiales sin conexión para estudiantes que no tienen computadora o Internet en su hogar."
+            },
+            notes:
+                "Explicar que igualdad significa ofrecer el mismo recurso, mientras equidad implica reconocer las diferentes condiciones del estudiantado. No se trata de reducir la exigencia académica, sino de garantizar oportunidades reales."
+        },
+
+        {
+            section: "2. Características",
+            title: "Construcción colectiva del conocimiento",
+            photo: "teamwork",
+            caption: "Aprender con otros y para otros.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "people",
+                    "Trabajo colaborativo",
+                    "Compartir responsabilidades y construir soluciones."
+                ],
+                [
+                    "heart",
+                    "Cultura cotidiana",
+                    "Valorar experiencias, oficios y conocimientos locales."
+                ],
+                [
+                    "network",
+                    "Interdisciplinariedad",
+                    "Integrar diferentes asignaturas."
+                ],
+                [
+                    "target",
+                    "Teoría y práctica",
+                    "Convertir el aprendizaje en acciones útiles."
+                ]
+            ],
+            notes:
+                "Mencionar un proyecto ambiental que integre Ciencias, Matemáticas, Español e Informática. También reconocer la cultura agrícola de las comunidades rurales como una fuente valiosa de conocimiento."
+        },
+
+        {
+            section: "2. Características",
+            type: "debate",
+            title: "¿Igualdad o equidad?",
+            subtitle: "Escriba su respuesta en el chat de Teams.",
+            photo: "technology",
+            caption: "No todos parten del mismo lugar.",
+            minutes: 2,
+            presenter: 2,
+            items: [
+                [
+                    "file",
+                    "Situación",
+                    "El docente solicita una tarea en línea para realizar en casa."
+                ],
+                [
+                    "computer",
+                    "Dificultad",
+                    "Algunos estudiantes no tienen computadora ni conexión estable."
+                ],
+                [
+                    "chat",
+                    "Pregunta",
+                    "¿Qué haría usted para garantizar el aprendizaje de todos?"
+                ]
+            ],
+            reveal: {
+                title: "Revelar posible solución",
+                text:
+                    "Ofrecer tiempo en el laboratorio, actividades descargables, recursos impresos y diferentes formas de demostrar los aprendizajes."
+            },
+            notes:
+                "Leer dos respuestas del chat. Preguntar si ofrecer exactamente los mismos recursos siempre es una decisión justa. Relacionar la equidad con la transformación de barreras educativas."
+        },
+
+        /* ----------------------------------------------
+           EJE 3. ROL DEL DOCENTE
+        ---------------------------------------------- */
+
+        {
+            section: "3. Rol del docente",
+            title: "El docente como guía activo",
+            subtitle: "Orientar sin imponer el pensamiento.",
+            photo: "classroom",
+            caption: "Enseñar a pensar.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "network",
+                    "Mediador",
+                    "Relaciona el conocimiento académico con la realidad."
+                ],
+                [
+                    "light",
+                    "Facilitador",
+                    "Proporciona herramientas y experiencias significativas."
+                ],
+                [
+                    "target",
+                    "Orientador",
+                    "Acompaña la toma de decisiones y la resolución de problemas."
+                ],
+                [
+                    "search",
+                    "Investigador",
+                    "Reconoce necesidades y características de sus estudiantes."
+                ]
+            ],
+            notes:
+                "El docente no pierde autoridad profesional por permitir la participación estudiantil. Tiene la responsabilidad de planificar, dominar los contenidos y orientar el proceso para que los estudiantes desarrollen aprendizajes reales."
+        },
+
+        {
+            section: "3. Rol del docente",
+            title: "Un agente de transformación",
+            photo: "research",
+            caption: "Educar con responsabilidad social.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "globe",
+                    "Agente de cambio",
+                    "Promueve experiencias que favorezcan el bienestar colectivo."
+                ],
+                [
+                    "check",
+                    "Evaluador",
+                    "Acompaña, realimenta y verifica los aprendizajes."
+                ],
+                [
+                    "people",
+                    "Colaborador",
+                    "Establece relaciones con familias e instituciones."
+                ],
+                [
+                    "balance",
+                    "Responsabilidad ética",
+                    "Respeta el pluralismo y evita el adoctrinamiento."
+                ]
+            ],
+            reveal: {
+                title: "Ejemplo en un colegio técnico",
+                text:
+                    "En mantenimiento informático, estudiar la reparación y reutilización responsable de equipos para reducir residuos electrónicos."
+            },
+            notes:
+                "Explicar que el docente puede aprovechar los contenidos técnicos para atender necesidades sociales. No debe calificar al estudiante según coincida o no con sus opiniones personales."
+        },
+
+        /* ----------------------------------------------
+           EJE 4. ROL DEL ESTUDIANTE
+        ---------------------------------------------- */
+
+        {
+            section: "4. Rol del estudiante",
+            title: "El estudiante como protagonista",
+            photo: "university",
+            caption: "Participar para aprender.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "brain",
+                    "Crítico",
+                    "Analiza información y fundamenta sus opiniones."
+                ],
+                [
+                    "search",
+                    "Investigador",
+                    "Consulta fuentes y recopila evidencias."
+                ],
+                [
+                    "light",
+                    "Creador",
+                    "Diseña alternativas ante los problemas identificados."
+                ],
+                [
+                    "target",
+                    "Autónomo",
+                    "Organiza sus actividades y toma decisiones responsables."
+                ]
+            ],
+            notes:
+                "Relacionar con las diapositivas 6 y 7 del material del profesor. El estudiante es crítico, creador, comprometido y dinámico. Puede participar en la selección de experiencias, recursos y objetivos contextualizados, sin dejar de respetar los programas oficiales."
+        },
+
+        {
+            section: "4. Rol del estudiante",
+            title: "De estudiante a agente de cambio",
+            photo: "teamwork",
+            caption: "El aprendizaje trasciende el aula.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "people",
+                    "Liderazgo",
+                    "Coordina acciones y favorece la participación."
+                ],
+                [
+                    "heart",
+                    "Compromiso social",
+                    "Reconoce y considera las necesidades de otras personas."
+                ],
+                [
+                    "check",
+                    "Responsabilidad",
+                    "Cumple sus funciones y reflexiona sobre los resultados."
+                ]
+            ],
+            reveal: {
+                title: "Ejemplo de transformación social",
+                text:
+                    "Estudiantes de Informática elaboran un taller de seguridad digital para enseñar a personas adultas mayores a reconocer mensajes fraudulentos."
+            },
+            notes:
+                "Ser agente de cambio no significa que un adolescente deba resolver los problemas estructurales del país. Significa desarrollar la capacidad de participar en acciones de mejoramiento acordes con su edad, formación y posibilidades."
+        },
+
+        {
+            section: "4. Rol del estudiante",
+            type: "debate",
+            title: "¿Quién tiene el protagonismo?",
+            photo: "classroom",
+            caption: "El docente orienta; el estudiante actúa.",
+            minutes: 2,
+            presenter: 2,
+            items: [
+                [
+                    "chat",
+                    "Pregunta 1",
+                    "¿Qué sucede cuando el docente toma todas las decisiones?"
+                ],
+                [
+                    "people",
+                    "Pregunta 2",
+                    "¿Cómo podemos dar mayor participación al estudiante?"
+                ],
+                [
+                    "balance",
+                    "Pregunta 3",
+                    "¿Cómo mantener el rigor académico y la autonomía?"
+                ]
+            ],
+            notes:
+                "Pedir a los compañeros que compartan una experiencia docente. Concluir que el protagonismo estudiantil no elimina la responsabilidad profesional del educador."
+        },
+
+        /* ----------------------------------------------
+           EJE 5. RECURSOS
+        ---------------------------------------------- */
+
+        {
+            section: "5. Recursos",
+            title: "El entorno también enseña",
+            subtitle: "Los recursos permiten conocer la realidad sociocultural.",
+            photo: "education",
+            caption: "Aprender dentro y fuera del aula.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "book",
+                    "Didácticos",
+                    "Libros, periódicos, estudios de caso y materiales impresos."
+                ],
+                [
+                    "computer",
+                    "Tecnológicos",
+                    "Computadoras, programas y recursos audiovisuales."
+                ],
+                [
+                    "people",
+                    "Humanos",
+                    "Docentes, familias, especialistas y líderes comunitarios."
+                ],
+                [
+                    "globe",
+                    "Comunitarios",
+                    "Bibliotecas, asociaciones y conocimientos locales."
+                ]
+            ],
+            sourceKeys: ["uned"],
+            notes:
+                "Explicar que los recursos no se limitan a los materiales disponibles en el aula. Las personas de la comunidad, sus conocimientos y experiencias constituyen recursos fundamentales para este enfoque."
+        },
+
+        {
+            section: "5. Recursos",
+            title: "Tecnología al servicio de la sociedad",
+            photo: "technology",
+            caption: "Conocimiento técnico con propósito social.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "chart",
+                    "Excel y LibreOffice Calc",
+                    "Analizar datos y necesidades comunitarias."
+                ],
+                [
+                    "file",
+                    "Formularios y presentaciones",
+                    "Recopilar información y desarrollar campañas."
+                ],
+                [
+                    "computer",
+                    "HTML, CSS, JavaScript y Scratch",
+                    "Crear soluciones digitales y recursos educativos."
+                ],
+                [
+                    "mic",
+                    "Teams, Audacity y videos",
+                    "Comunicar, colaborar y compartir aprendizajes."
+                ]
+            ],
+            notes:
+                "Explicar que una herramienta tecnológica no es socioreconstruccionista por sí sola. Lo que le otorga ese carácter es la finalidad social para la cual se utiliza."
+        },
+
+        {
+            section: "5. Recursos",
+            title: "¿Y si no tenemos Internet?",
+            photo: "costaRica",
+            caption: "La conectividad no debe determinar quién aprende.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "file",
+                    "Materiales accesibles",
+                    "Guías impresas y recursos descargados previamente."
+                ],
+                [
+                    "people",
+                    "Estaciones de aprendizaje",
+                    "Compartir los equipos disponibles."
+                ],
+                [
+                    "search",
+                    "Investigación comunitaria",
+                    "Entrevistas, observaciones y estudios de caso."
+                ],
+                [
+                    "computer",
+                    "Herramientas sin conexión",
+                    "Programas instalados localmente."
+                ]
+            ],
+            notes:
+                "Reconocer las dificultades que pueden enfrentar algunas instituciones rurales. Recordar que también existen limitaciones en zonas urbanas y que las comunidades rurales cuentan con conocimientos, experiencias y fortalezas propias."
+        },
+
+        {
+            section: "5. Recursos",
+            type: "debate",
+            title: "El reto de enseñar con pocos recursos",
+            photo: "costaRica",
+            caption: "Creatividad pedagógica.",
+            minutes: 2,
+            presenter: 3,
+            items: [
+                [
+                    "file",
+                    "Caso hipotético",
+                    "Un colegio dispone de pocas computadoras y tiene una conexión inestable."
+                ],
+                [
+                    "chat",
+                    "Pregunta",
+                    "¿Cómo desarrollaría un proyecto comunitario con esas condiciones?"
+                ]
+            ],
+            reveal: {
+                title: "Revelar alternativas",
+                text:
+                    "Organizar equipos, realizar entrevistas impresas, rotar el uso de computadoras y presentar resultados mediante materiales físicos o archivos locales."
+            },
+            notes:
+                "Invitar a los compañeros a responder desde sus respectivas áreas. Resaltar que la falta de tecnología puede limitar algunas actividades, pero no impide necesariamente la contextualización social del currículo."
+        },
+
+        /* ----------------------------------------------
+           EJE 6. COLABORADOR
+        ---------------------------------------------- */
+
+        {
+            section: "6. Colaborador",
+            title: "La educación no es una tarea aislada",
+            photo: "teamwork",
+            caption: "Escuela, familia y comunidad.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "people",
+                    "Familias",
+                    "Aportan experiencias y conocimiento de las necesidades."
+                ],
+                [
+                    "book",
+                    "Otros docentes",
+                    "Integran aprendizajes de diferentes asignaturas."
+                ],
+                [
+                    "network",
+                    "Instituciones",
+                    "Facilitan conocimientos y recursos especializados."
+                ],
+                [
+                    "globe",
+                    "Comunidad",
+                    "Participa en la construcción de soluciones."
+                ]
+            ],
+            notes:
+                "Aclarar que el material del profesor no presenta una definición independiente de colaborador. Sin embargo, en el apartado de objetivos reconoce expresamente la participación de docentes, estudiantes y miembros de la comunidad."
+        },
+
+        {
+            section: "6. Colaborador",
+            title: "Diferentes interpretaciones",
+            photo: "dialogue",
+            caption: "La transformación es colectiva.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "book",
+                    "Perspectiva curricular",
+                    "La comunidad ayuda a contextualizar los aprendizajes."
+                ],
+                [
+                    "globe",
+                    "Brameld",
+                    "La educación requiere el apoyo de otras fuerzas sociales."
+                ],
+                [
+                    "chat",
+                    "Freire",
+                    "Diálogo y construcción colectiva de alternativas."
+                ],
+                [
+                    "network",
+                    "Perspectiva institucional",
+                    "Coordinación entre actores con distintas responsabilidades."
+                ]
+            ],
+            sourceKeys: ["uned", "brameld1975", "freire"],
+            notes:
+                "Estas son interpretaciones complementarias, no definiciones textuales de un mismo término en todos los autores. Explicar que la escuela no puede asumir por sí sola la solución de los problemas estructurales."
+        },
+
+        {
+            section: "6. Colaborador",
+            title: "Posibles aliados en Costa Rica",
+            photo: "research",
+            caption: "Un centro educativo conectado con su entorno.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "globe",
+                    "Municipalidades y ASADAS",
+                    "Proyectos ambientales y necesidades de servicios."
+                ],
+                [
+                    "people",
+                    "Asociaciones y familias",
+                    "Participación y conocimiento comunitario."
+                ],
+                [
+                    "book",
+                    "Bibliotecas, universidades e INA",
+                    "Posibles recursos y oportunidades de formación."
+                ],
+                [
+                    "computer",
+                    "MICITT, empresas y cooperativas",
+                    "Información y posibles aportes técnicos."
+                ]
+            ],
+            notes:
+                "Mencionar que estas colaboraciones requieren coordinación, autorización y disponibilidad. No se presentan como convenios existentes. También es importante la participación de la dirección institucional y el departamento de Orientación."
+        },
+
+        {
+            section: "6. Colaborador",
+            type: "debate",
+            title: "Construyamos una red de apoyo",
+            photo: "teamwork",
+            caption: "Ninguna institución trabaja sola.",
+            minutes: 2,
+            presenter: 3,
+            items: [
+                [
+                    "shield",
+                    "Problemática",
+                    "Personas adultas mayores tienen dificultades para reconocer estafas digitales."
+                ],
+                [
+                    "chat",
+                    "Pregunta",
+                    "¿Con cuáles instituciones podríamos coordinar una solución?"
+                ]
+            ],
+            reveal: {
+                title: "Revelar propuesta",
+                text:
+                    "Coordinar un taller entre estudiantes de Informática, familias, biblioteca pública, asociación de desarrollo y dirección institucional."
+            },
+            notes:
+                "Solicitar que los compañeros mencionen posibles aliados de sus comunidades. Diferenciar entre un colaborador que aporta conocimientos y otro que facilita recursos, espacios o coordinación."
+        },
+
+        /* ----------------------------------------------
+           EJE 7. MECANISMO DE EVALUACIÓN
+        ---------------------------------------------- */
+
+        {
+            section: "7. Evaluación",
+            title: "Evaluar el proceso y el producto",
+            photo: "research",
+            caption: "Evaluar para mejorar.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "search",
+                    "Diagnóstica",
+                    "Identifica conocimientos previos y necesidades."
+                ],
+                [
+                    "light",
+                    "Formativa",
+                    "Acompaña el proceso y proporciona realimentación."
+                ],
+                [
+                    "check",
+                    "Sumativa",
+                    "Valora los aprendizajes alcanzados."
+                ]
+            ],
+            sourceKeys: ["reac", "uned"],
+            notes:
+                "Relacionar la evaluación con la diapositiva 13 del material del profesor. Destacar que no interesa exclusivamente el resultado final de un proyecto, sino también la investigación, la participación y el desarrollo del aprendizaje."
+        },
+
+        {
+            section: "7. Evaluación",
+            title: "¿Quién participa en la evaluación?",
+            photo: "classroom",
+            caption: "Reflexionar sobre nuestro aprendizaje.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "brain",
+                    "Autoevaluación",
+                    "El estudiante reflexiona sobre su desempeño."
+                ],
+                [
+                    "people",
+                    "Coevaluación",
+                    "Los compañeros valoran sus aportes mediante criterios."
+                ],
+                [
+                    "check",
+                    "Heteroevaluación",
+                    "El docente u otro evaluador valora las evidencias."
+                ]
+            ],
+            notes:
+                "Explicar que la autoevaluación y la coevaluación favorecen la reflexión y la responsabilidad, pero la responsabilidad formal de asignar calificaciones debe respetar las disposiciones del MEP."
+        },
+
+        {
+            section: "7. Evaluación",
+            title: "Instrumentos y evidencias",
+            photo: "research",
+            caption: "Más allá de una calificación.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "chart",
+                    "Rúbricas",
+                    "Valorar criterios y niveles de desempeño."
+                ],
+                [
+                    "file",
+                    "Portafolios y bitácoras",
+                    "Documentar avances, dificultades y reflexiones."
+                ],
+                [
+                    "check",
+                    "Listas de cotejo",
+                    "Verificar procedimientos y requisitos."
+                ],
+                [
+                    "target",
+                    "Proyectos y observaciones",
+                    "Recopilar evidencias del aprendizaje aplicado."
+                ]
+            ],
+            reveal: {
+                title: "¿Qué criterios podemos evaluar?",
+                text:
+                    "Pensamiento crítico, investigación, aplicación técnica, viabilidad de las soluciones, trabajo colaborativo y reflexión individual."
+            },
+            notes:
+                "Explicar que una rúbrica debe contener criterios observables y descriptores claros. La valoración individual debe distinguirse del desempeño colectivo."
+        },
+
+        {
+            section: "7. Evaluación",
+            title: "Aplicación según la normativa del MEP",
+            subtitle: "Talleres exploratorios · REAC 2026 · Artículo 41, inciso f)",
+            photo: "education",
+            caption: "Innovación con responsabilidad normativa.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "book",
+                    "40% · Trabajo cotidiano",
+                    "Evidencias del desempeño durante las actividades."
+                ],
+                [
+                    "file",
+                    "10% · Tareas",
+                    "Actividades asignadas según los lineamientos."
+                ],
+                [
+                    "check",
+                    "45% · Pruebas",
+                    "Mínimo dos pruebas."
+                ],
+                [
+                    "clock",
+                    "5% · Asistencia",
+                    "Componente establecido en la normativa."
+                ]
+            ],
+            sourceKeys: ["reac"],
+            notes:
+                "Esta distribución corresponde específicamente a talleres exploratorios, no a todas las asignaturas o especialidades técnicas. Un proyecto puede utilizarse como experiencia de aprendizaje, pero no corresponde crear porcentajes adicionales que contradigan la normativa vigente."
+        },
+
+        {
+            section: "7. Evaluación",
+            type: "debate",
+            title: "¿Evaluamos únicamente el resultado?",
+            photo: "technology",
+            caption: "El aprendizaje también está en el camino.",
+            minutes: 2,
+            presenter: 3,
+            items: [
+                [
+                    "file",
+                    "Situación",
+                    "Un equipo presenta una propuesta tecnológica para su comunidad."
+                ],
+                [
+                    "target",
+                    "Dificultad",
+                    "La comunidad no logra implementar la propuesta."
+                ],
+                [
+                    "chat",
+                    "Pregunta",
+                    "¿Debería disminuirse la calificación del estudiante?"
+                ]
+            ],
+            reveal: {
+                title: "Revelar reflexión",
+                text:
+                    "La evaluación debe centrarse en los aprendizajes y evidencias que el estudiante puede demostrar, no en decisiones externas que escapan de su control."
+            },
+            notes:
+                "Pedir a un compañero que argumente su criterio. Explicar la diferencia entre valorar el aprendizaje estudiantil y medir el impacto externo de una intervención social."
+        },
+
+        /* ----------------------------------------------
+           CONTEXTUALIZACIÓN COSTARRICENSE
+        ---------------------------------------------- */
+
+        {
+            section: "Costa Rica",
+            title: "El enfoque y las políticas del MEP",
+            photo: "costaRica",
+            caption: "La persona como sujeto transformador.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "book",
+                    "Política curricular · 2016",
+                    "Educar para una Nueva Ciudadanía."
+                ],
+                [
+                    "people",
+                    "Política educativa · 2017",
+                    "La persona como centro y sujeto transformador de la sociedad."
+                ],
+                [
+                    "globe",
+                    "Coincidencias",
+                    "Ciudadanía, inclusión, pensamiento crítico y participación."
+                ]
+            ],
+            sourceKeys: ["policy", "curriculum"],
+            notes:
+                "Aclarar que las políticas costarricenses presentan importantes coincidencias con el socioreconstruccionismo, pero no se fundamentan exclusivamente en este enfoque. También incorporan otros marcos filosóficos y pedagógicos."
+        },
+
+        {
+            section: "Costa Rica",
+            title: "Desigualdades y brecha digital",
+            photo: "costaRica",
+            caption: "El lugar donde vivimos influye en las oportunidades.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "computer",
+                    "Brecha de acceso",
+                    "Disponibilidad de dispositivos y conectividad."
+                ],
+                [
+                    "brain",
+                    "Brecha de habilidades",
+                    "Capacidad de utilizar herramientas digitales."
+                ],
+                [
+                    "shield",
+                    "Seguridad digital",
+                    "Protección de datos y reconocimiento de amenazas."
+                ],
+                [
+                    "target",
+                    "Aprovechamiento",
+                    "Transformar el acceso en oportunidades reales."
+                ]
+            ],
+            sourceKeys: ["educationReport"],
+            notes:
+                "Relacionar las diferencias territoriales con acceso, transporte, infraestructura y oportunidades educativas. Evitar generalizar todas las comunidades rurales como espacios carentes de recursos. Reconocer sus fortalezas y conocimientos locales."
+        },
+
+        {
+            section: "Costa Rica",
+            title: "Educación técnica con sentido social",
+            photo: "technology",
+            caption: "Formar profesionales y ciudadanos.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "computer",
+                    "Informática",
+                    "Alfabetización digital y aplicaciones comunitarias."
+                ],
+                [
+                    "shield",
+                    "Ciberseguridad",
+                    "Prevención de estafas y protección de información."
+                ],
+                [
+                    "leaf",
+                    "Mantenimiento",
+                    "Reutilización responsable de equipos tecnológicos."
+                ],
+                [
+                    "heart",
+                    "Convivencia e inclusión",
+                    "Accesibilidad, prevención del acoso y respeto."
+                ]
+            ],
+            sourceKeys: ["technical", "coexistence"],
+            notes:
+                "La educación técnica no pierde su propósito laboral. Lo complementa mediante la ética, la solidaridad y el compromiso social. En casos reales de violencia o acoso deben aplicarse los protocolos institucionales correspondientes."
+        },
+
+        {
+            section: "Costa Rica",
+            title: "No todos los enfoques son iguales",
+            photo: "education",
+            caption: "Perspectivas diferentes y complementarias.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "book",
+                    "Constructivismo",
+                    "¿Cómo construye el estudiante su conocimiento?"
+                ],
+                [
+                    "globe",
+                    "Socioreconstruccionismo",
+                    "¿Cómo contribuye la educación a transformar la sociedad?"
+                ],
+                [
+                    "balance",
+                    "Pedagogía crítica",
+                    "¿Cómo cuestionar las relaciones de poder y opresión?"
+                ]
+            ],
+            sourceKeys: ["schiro", "taber", "freire"],
+            notes:
+                "Explicar que las tres perspectivas pueden complementarse. Una se concentra principalmente en la construcción del conocimiento, otra en la finalidad social del currículo y la pedagogía crítica profundiza en la emancipación y las relaciones de poder."
+        },
+
+        {
+            section: "Costa Rica",
+            type: "debate",
+            title: "Identifiquemos el enfoque",
+            photo: "technology",
+            caption: "Un mismo contenido, distintos propósitos.",
+            minutes: 2,
+            presenter: 1,
+            items: [
+                [
+                    "computer",
+                    "Situación A",
+                    "El estudiante analiza contraseñas y construye conocimientos de seguridad."
+                ],
+                [
+                    "shield",
+                    "Situación B",
+                    "El estudiante crea una campaña comunitaria contra estafas."
+                ],
+                [
+                    "balance",
+                    "Situación C",
+                    "El estudiante analiza cómo la exclusión digital genera vulnerabilidad."
+                ]
+            ],
+            reveal: {
+                title: "Revelar respuestas",
+                text:
+                    "A: constructivismo. B: socioreconstruccionismo. C: pedagogía crítica. Las tres perspectivas pueden combinarse en una misma experiencia educativa."
+            },
+            notes:
+                "Solicitar que los compañeros escriban A, B y C con el nombre del enfoque correspondiente. Revelar la respuesta después de escuchar sus argumentos."
+        },
+
+        /* ----------------------------------------------
+           APLICACIONES PRÁCTICAS
+        ---------------------------------------------- */
+
+        {
+            section: "Aplicaciones prácticas",
+            title: "Proyecto 1: comunidad rural sostenible",
+            photo: "environment",
+            caption: "Aprender para proteger nuestro entorno.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "leaf",
+                    "Problemática y objetivo",
+                    "Investigar el manejo de residuos y proponer mejoras."
+                ],
+                [
+                    "search",
+                    "Metodología",
+                    "Diagnóstico, entrevistas, análisis y propuesta ambiental."
+                ],
+                [
+                    "people",
+                    "Participantes y recursos",
+                    "Estudiantes, docentes, familias, municipio y hojas de cálculo."
+                ],
+                [
+                    "check",
+                    "Evaluación",
+                    "Rúbrica de investigación, análisis, propuesta y reflexión."
+                ]
+            ],
+            notes:
+                "Proyecto hipotético de cuatro semanas para octavo o noveno año. El docente orienta y supervisa la investigación. El estudiante recopila datos, analiza y propone alternativas. Los recursos incluyen formularios, cartulinas, computadoras y fuentes institucionales. Evaluación diagnóstica, formativa y sumativa, mediante ocho criterios de cinco puntos para un total de cuarenta."
+        },
+
+        {
+            section: "Aplicaciones prácticas",
+            title: "Proyecto 2: comunidad digital segura",
+            photo: "technology",
+            caption: "Jóvenes que comparten conocimiento.",
+            minutes: 1,
+            presenter: 2,
+            items: [
+                [
+                    "shield",
+                    "Problemática y objetivo",
+                    "Prevenir riesgos digitales en la comunidad."
+                ],
+                [
+                    "computer",
+                    "Metodología",
+                    "Investigar, diseñar materiales y desarrollar un taller."
+                ],
+                [
+                    "people",
+                    "Colaboradores y recursos",
+                    "Familias, bibliotecas, docentes y laboratorio."
+                ],
+                [
+                    "chart",
+                    "Evaluación",
+                    "Dominio técnico, accesibilidad, ética y comunicación."
+                ]
+            ],
+            notes:
+                "Proyecto hipotético de cuatro semanas. Los estudiantes investigan phishing, autenticación multifactor y privacidad. Elaboran ejemplos simulados y un taller para personas adultas mayores. El docente supervisa la calidad técnica y la ética. No se deben solicitar contraseñas reales, datos bancarios ni información confidencial. Una comparación antes y después del taller permite valorar el aprendizaje inmediato, no demostrar una reducción futura de las estafas."
+        },
+
+        {
+            section: "Aplicaciones prácticas",
+            type: "debate",
+            title: "Actividad universitaria: transformemos nuestra realidad",
+            subtitle: "Trabajo colaborativo · Tres equipos en Teams",
+            photo: "teamwork",
+            caption: "Pasemos de la teoría a la práctica.",
+            minutes: 5,
+            presenter: 0,
+            items: [
+                [
+                    "computer",
+                    "Equipo 1",
+                    "Desigualdad tecnológica en un colegio rural."
+                ],
+                [
+                    "heart",
+                    "Equipo 2",
+                    "Exclusión, burlas y ciberacoso estudiantil."
+                ],
+                [
+                    "shield",
+                    "Equipo 3",
+                    "Vulnerabilidad digital de personas adultas mayores."
+                ]
+            ],
+            reveal: {
+                title: "Ver instrucciones para los tres equipos",
+                text:
+                    "Definan el problema, objetivo, metodología, rol docente y estudiantil, recursos, colaboradores y mecanismo de evaluación. Seleccionen una persona para presentar la propuesta."
+            },
+            notes:
+                "Distribuir tres casos. Se puede utilizar salas de Teams si están disponibles o trabajar directamente mediante el chat. Conceder cinco minutos para construir una propuesta breve. Los expositores cumplen el papel de facilitadores. Los casos son hipotéticos y no corresponden a incidentes identificados en instituciones concretas."
+        },
+
+        {
+            section: "Aplicaciones prácticas",
+            type: "debate",
+            title: "Compartamos las propuestas",
+            subtitle: "Cada equipo dispone de aproximadamente un minuto.",
+            photo: "dialogue",
+            caption: "Construimos soluciones colectivamente.",
+            minutes: 4,
+            presenter: 0,
+            items: [
+                [
+                    "target",
+                    "¿Qué queremos transformar?",
+                    "Identificación y comprensión de la problemática."
+                ],
+                [
+                    "network",
+                    "¿Cómo lo vamos a realizar?",
+                    "Metodología, participantes y recursos."
+                ],
+                [
+                    "check",
+                    "¿Cómo comprobaremos el aprendizaje?",
+                    "Criterios y evidencias de evaluación."
+                ]
+            ],
+            reveal: {
+                title: "Ver criterios de valoración",
+                text:
+                    "Comprensión del problema, aplicación del enfoque, creatividad y viabilidad, trabajo colaborativo y fundamentación. Cada criterio puede valorarse sobre cuatro puntos."
+            },
+            notes:
+                "Otorgar un minuto a cada equipo y reservar un minuto para comentarios. Valorar si las propuestas conectan los contenidos curriculares con la realidad social. Destacar que en esta actividad los compañeros han experimentado los principios del enfoque."
+        },
+
+        /* ----------------------------------------------
+           ANÁLISIS CRÍTICO Y CIERRE
+        ---------------------------------------------- */
+
+        {
+            section: "Conclusiones",
+            title: "Ventajas y desafíos",
+            photo: "research",
+            caption: "Una propuesta valiosa, pero no automática.",
+            minutes: 1,
+            presenter: 3,
+            items: [
+                [
+                    "check",
+                    "Ventajas",
+                    "Aprendizaje contextualizado, colaboración y compromiso social."
+                ],
+                [
+                    "clock",
+                    "Limitaciones",
+                    "Tiempo, recursos, carga laboral y participación comunitaria."
+                ],
+                [
+                    "balance",
+                    "Riesgos",
+                    "Adoctrinamiento o expectativas de transformación poco realistas."
+                ],
+                [
+                    "light",
+                    "Alternativas",
+                    "Proyectos pequeños, coordinación y objetivos alcanzables."
+                ]
+            ],
+            sourceKeys: ["brameld1975"],
+            notes:
+                "No idealizar el enfoque. Una institución educativa no puede resolver sola la pobreza, la violencia ni las desigualdades estructurales. Los beneficios dependen de la calidad de la planificación, los recursos y la participación."
+        },
+
+        {
+            section: "Conclusiones",
+            title: "Una reflexión desde la docencia",
+            subtitle: "Perspectiva de un docente costarricense de Informática.",
+            photo: "classroom",
+            caption: "Humanizar la educación técnica.",
+            minutes: 1,
+            presenter: 1,
+            items: [
+                [
+                    "heart",
+                    "Comprender",
+                    "Reconocer las diferentes realidades de nuestros estudiantes."
+                ],
+                [
+                    "computer",
+                    "Compartir",
+                    "Utilizar el conocimiento técnico para ayudar a otras personas."
+                ],
+                [
+                    "people",
+                    "Escuchar",
+                    "Reconocer las experiencias y propuestas del estudiantado."
+                ]
+            ],
+            notes:
+                "Desde mi formación como ingeniero en Sistemas y docente de educación técnica, considero que enseñar informática no debería limitarse a transmitir conocimientos. También podemos utilizar esos conocimientos para favorecer mejores oportunidades. Mi trayectoria educativa rural me permite valorar la importancia de reconocer las condiciones que afectan a los estudiantes. Esta reflexión se basa en mi trayectoria y no atribuye proyectos comunitarios que no haya realizado."
+        },
+
+        {
+            section: "Conclusiones",
+            type: "synthesis",
+            title: "Educar para transformar Costa Rica",
+            subtitle: "Los siete componentes de una educación con sentido social.",
+            photo: "costaRica",
+            caption: "El cambio también comienza en nuestras aulas.",
+            description:
+                "Formar personas capaces de comprender, participar y mejorar su realidad.",
+            minutes: 1,
+            presenter: 0,
+            synthesis: [
+                ["Concepto", "Transformación social"],
+                ["Características", "Pensamiento crítico y equidad"],
+                ["Docente", "Guía y mediador"],
+                ["Estudiante", "Agente de cambio"],
+                ["Recursos", "Tecnología y entorno"],
+                ["Colaborador", "Familia y comunidad"],
+                ["Evaluación", "Proceso y producto"]
+            ],
+            notes:
+                "Retomar la pregunta inicial sobre el papel de la educación ante las problemáticas de Costa Rica. Concluir que nuestra responsabilidad no es solamente preparar estudiantes para incorporarse a la sociedad, sino también brindarles herramientas para contribuir a mejorarla. Agradecer la participación de los compañeros y del profesor."
+        },
+
+        /* ----------------------------------------------
+           ANEXOS Y REFERENCIAS
+           Consulta opcional fuera de los 60 minutos.
+        ---------------------------------------------- */
+
+        {
+            section: "Referencias",
+            title: "Referentes históricos",
+            subtitle: "Fuentes académicas de consulta.",
+            photo: "education",
+            caption: "Fundamentos de la investigación.",
+            minutes: 0,
+            presenter: 0,
+            items: [
+                [
+                    "book",
+                    "Dewey, J. (1916)",
+                    "Democracy and education."
+                ],
+                [
+                    "book",
+                    "Counts, G. S. (1932)",
+                    "Dare the school build a new social order?"
+                ],
+                [
+                    "book",
+                    "Brameld, T. (1956)",
+                    "Toward a reconstructed philosophy of education."
+                ],
+                [
+                    "book",
+                    "Freire, P. (1970)",
+                    "Pedagogía del oprimido."
+                ]
+            ],
+            sourceKeys: ["dewey", "counts", "brameld", "freire"],
+            notes:
+                "Referencias históricas procedentes de la investigación base. Algunas obras fueron identificadas mediante registros bibliográficos o fragmentos disponibles, no mediante una lectura integral."
+        },
+
+        {
+            section: "Referencias",
+            title: "Fuentes costarricenses",
+            photo: "costaRica",
+            caption: "Contextualización curricular.",
+            minutes: 0,
+            presenter: 0,
+            items: [
+                [
+                    "book",
+                    "Material del profesor",
+                    "Enfoque socioreconstruccionista. Diapositivas de clase, sin fecha."
+                ],
+                [
+                    "book",
+                    "UNED (2023)",
+                    "Guía para el diseño y rediseño curricular. Anexo 4."
+                ],
+                [
+                    "file",
+                    "MEP (2016–2017)",
+                    "Políticas curricular y educativa."
+                ],
+                [
+                    "chart",
+                    "Programa Estado de la Nación (2025)",
+                    "Décimo Estado de la Educación."
+                ]
+            ],
+            sourceKeys: ["uned", "policy", "curriculum", "educationReport"],
+            notes:
+                "El material proporcionado por el profesor no identifica expresamente autor ni año. La clasificación de Bolaños y Molina se recuperó mediante la guía de la UNED, como fuente secundaria."
+        },
+
+        {
+            section: "Referencias",
+            title: "Normativa y fuentes complementarias",
+            photo: "research",
+            caption: "Rigor académico y responsabilidad.",
+            minutes: 0,
+            presenter: 0,
+            items: [
+                [
+                    "balance",
+                    "Poder Ejecutivo (2026)",
+                    "Decreto Ejecutivo N.º 45509-MEP."
+                ],
+                [
+                    "book",
+                    "Schiro (2013) y Taber (2024)",
+                    "Teoría curricular y constructivismo."
+                ],
+                [
+                    "mic",
+                    "UNESCO y medios costarricenses",
+                    "Verificación del caso Camilo Rodríguez."
+                ],
+                [
+                    "file",
+                    "Recursos audiovisuales",
+                    "Dos enlaces de YouTube proporcionados para el concepto."
+                ]
+            ],
+            sourceKeys: [
+                "reac",
+                "schiro",
+                "taber",
+                "unesco",
+                "investigation"
+            ],
+            notes:
+                "Los proyectos, actividades y rúbricas son propuestas pedagógicas. Las fotografías son ilustrativas. Los videos proporcionados requieren revisión previa porque no fue posible verificar su contenido y duración. La presentación no establece como probado un móvil del asesinato del periodista."
+        }
+
+    ];
+
+    /* ==================================================
+       18. ESTADO DE LA PRESENTACIÓN
+    ================================================== */
+
+    let currentSlide = 0;
+    let timerInterval = null;
+    let timerSeconds = 60;
+    let timerEnd = null;
+    let timerRunning = false;
+
+    const presentation = document.getElementById("presentation");
+    const slideElement = document.getElementById("slide");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerButton = document.getElementById("timerButton");
+
+    /* ==================================================
+       19. AJUSTE AUTOMÁTICO A CUALQUIER PANTALLA
+    ================================================== */
+
+    function resizePresentation() {
+
+        const scale = Math.min(
+            window.innerWidth / 1600,
+            window.innerHeight / 900
+        );
+
+        presentation.style.transform = `scale(${scale})`;
+    }
+
+    window.addEventListener("resize", resizePresentation);
+
+    /* ==================================================
+       20. GENERACIÓN DE CONTENIDO
+    ================================================== */
+
+    function renderCards(items = []) {
+
+        return `
+            <div class="cards">
+
+                ${items.map(item => `
+
+                    <article class="idea">
+
+                        <div class="idea-icon">
+                            ${svg(item[0])}
+                        </div>
+
+                        <div>
+                            <strong>${item[1]}</strong>
+                            <p>${item[2]}</p>
+                        </div>
+
+                    </article>
+
+                `).join("")}
+
+            </div>
+        `;
+    }
+
+    function renderSources(keys = []) {
+
+        if (!keys.length) {
+            return "";
+        }
+
+        return `
+
+            <div class="source-links">
+
+                ${keys.map(key => {
+
+                    const source = sources[key];
+
+                    if (!source) {
+                        return "";
+                    }
+
+                    return `
+                        <a
+                            href="${source.url}"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            ${source.label} ↗
+
+                        </a>
+                    `;
+
+                }).join("")}
+
+            </div>
+        `;
+    }
+
+    function renderVisual(slide) {
+
+        const photo = photos[slide.photo] || photos.teamwork;
+
+        const imageURL =
+            `https://images.unsplash.com/photo-${photo.id}` +
+            "?auto=format&fit=crop&w=1300&q=85";
+
+        return `
+
+            <aside class="visual">
+
+                <div class="image-fallback">
+                    ${svg("globe", 170)}
+                </div>
+
+                <img
+                    src="${imageURL}"
+                    alt="${photo.alt}"
+                    onerror="this.style.display='none'">
+
+                <div class="visual-label">
+
+                    ${slide.type === "debate"
+                        ? "Participación activa"
+                        : slide.section}
+
+                </div>
+
+                <div class="visual-caption">
+
+                    <strong>${slide.caption || "Educación y sociedad"}</strong>
+
+                    <p>
+                        ${slide.description || "Enfoque socioreconstruccionista"}
+                    </p>
+
+                </div>
+
+                <div class="photo-credit">
+                    Fotografía ilustrativa · ${photo.credit}
+                </div>
+
+            </aside>
+        `;
+    }
+
+    function renderReveal(reveal) {
+
+        if (!reveal) {
+            return "";
+        }
+
+        return `
+
+            <div>
+
+                <button
+                    class="reveal-button"
+                    id="revealButton"
+                    aria-expanded="false"
+                    aria-controls="revealContent">
+
+                    <span>${reveal.title}</span>
+
+                    <span id="revealSymbol">＋</span>
+
+                </button>
+
+                <div class="reveal-content" id="revealContent">
+
+                    <strong>Reflexión:</strong>
+                    ${reveal.text}
+
+                </div>
+
+            </div>
+        `;
+    }
+
+    function renderVideos(slide) {
+
+        return `
+
+            ${slide.videos.map(video => `
+
+                <a
+                    href="${video.url}"
+                    class="video-card"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    <div class="play-icon">
+                        ${svg("play", 33)}
+                    </div>
+
+                    <div>
+                        <strong>${video.title}</strong>
+                        <p>${video.text} ↗</p>
+                    </div>
+
+                </a>
+
+            `).join("")}
+
+            <div class="duration">
+                ${svg("clock", 22)}
+                Fragmentos seleccionados · 4 minutos en total
+            </div>
+
+            <p class="source-note">
+                Enlaces proporcionados para la exposición.
+                Revisar previamente su contenido y duración.
+                En Teams, activar «Incluir sonido».
+            </p>
+        `;
+    }
+
+    function renderCover(slide) {
+
+        return `
+
+            <div class="slide-layout cover">
+
+                <div class="content">
+
+                    <div class="eyebrow">
+                        Licenciatura en Docencia
+                    </div>
+
+                    <h1>${slide.title}</h1>
+
+                    <p class="subtitle">
+                        ${slide.subtitle}
+                    </p>
+
+                    <div class="pill-row">
+
+                        <span class="pill">Costa Rica</span>
+                        <span class="pill">Educación y sociedad</span>
+                        <span class="pill">60 minutos</span>
+
+                    </div>
+
+                    <div class="cover-meta">
+
+                        <strong>${config.university}</strong>
+
+                        <br>
+
+                        <span>Carrera:</span> ${config.career}
+
+                        <br>
+
+                        <span>Curso:</span> ${config.course}
+
+                        <br>
+
+                        <span>Docente:</span> ${config.professor}
+
+                        <br>
+
+                        <span>Expositores:</span>
+                        ${config.presenter1} ·
+                        ${config.presenter2} ·
+                        ${config.presenter3}
+
+                    </div>
+
+                </div>
+
+                ${renderVisual(slide)}
+
+            </div>
+        `;
+    }
+
+    function renderSynthesis(slide) {
+
+        return `
+
+            <div class="slide-layout">
+
+                <div class="content">
+
+                    <div class="eyebrow">Síntesis integradora</div>
+
+                    <h1>${slide.title}</h1>
+
+                    <p class="subtitle">${slide.subtitle}</p>
+
+                    <div class="synthesis-grid">
+
+                        ${slide.synthesis.map(item => `
+
+                            <div class="synthesis-item">
+
+                                <span>${item[0]}</span>
+
+                                <p>${item[1]}</p>
+
+                            </div>
+
+                        `).join("")}
+
+                    </div>
+
+                    <p style="font-size:25px;color:var(--verde);font-weight:700">
+                        ¡Muchas gracias por su participación!
+                    </p>
+
+                </div>
+
+                ${renderVisual(slide)}
+
+            </div>
+        `;
+    }
+
+    function renderStandard(slide) {
+
+        const isDebate = slide.type === "debate";
+        const isVideo = slide.type === "videos";
+
+        return `
+
+            <div class="slide-layout ${isDebate ? "debate" : ""}">
+
+                <div class="content">
+
+                    <div class="eyebrow">
+
+                        ${isDebate
+                            ? "Pausa activa · Reflexión colectiva"
+                            : slide.section}
+
+                    </div>
+
+                    <h1>${slide.title}</h1>
+
+                    ${slide.subtitle
+                        ? `<p class="subtitle">${slide.subtitle}</p>`
+                        : ""}
+
+                    ${isDebate
+                        ? `
+                            <div class="duration">
+                                ${svg("clock", 22)}
+                                ${slide.minutes} minutos de participación
+                            </div>
+                        `
+                        : ""}
+
+                    ${isVideo
+                        ? renderVideos(slide)
+                        : renderCards(slide.items)}
+
+                    ${renderReveal(slide.reveal)}
+
+                    ${renderSources(slide.sourceKeys)}
+
+                </div>
+
+                ${renderVisual(slide)}
+
+            </div>
+        `;
+    }
+
+    /* ==================================================
+       21. AJUSTE DE DENSIDAD
+
+       Conserva el tamaño de la tipografía.
+       Si se revela una respuesta extensa, permite
+       desplazar únicamente la columna de contenido.
+    ================================================== */
+
+    function adjustContent() {
+
+        const content = slideElement.querySelector(".content");
+
+        if (!content) {
+            return;
+        }
+
+        content.style.height = "100%";
+        content.style.overflowY = "auto";
+
+        if (content.scrollHeight > content.clientHeight + 2) {
+            content.style.justifyContent = "flex-start";
+            content.style.paddingRight = "8px";
+        } else {
+            content.style.justifyContent = "center";
+            content.style.paddingRight = "0";
+        }
+    }
+
+    /* ==================================================
+       22. MOSTRAR DIAPOSITIVAS
+    ================================================== */
+
+    function showSlide(index) {
+
+        if (index < 0 || index >= slides.length) {
+            return;
+        }
+
+        currentSlide = index;
+
+        const slide = slides[currentSlide];
+
+        resetTimer();
+
+        if (slide.type === "cover") {
+
+            slideElement.innerHTML = renderCover(slide);
+
+        } else if (slide.type === "synthesis") {
+
+            slideElement.innerHTML = renderSynthesis(slide);
+
+        } else {
+
+            slideElement.innerHTML = renderStandard(slide);
+
+        }
+
+        document.getElementById("counter").textContent =
+            `Diapositiva ${currentSlide + 1} de ${slides.length}`;
+
+        document.getElementById("presenter").textContent =
+            getPresenterName(slide.presenter) +
+            " · " +
+            (slide.minutes
+                ? `${slide.minutes} min previstos`
+                : "Material complementario");
+
+        document.getElementById("progress").style.width =
+            `${((currentSlide + 1) / slides.length) * 100}%`;
+
+        document.getElementById("sectionSelect").value =
+            slide.section;
+
+        document.getElementById("previousButton").disabled =
+            currentSlide === 0;
+
+        document.getElementById("nextButton").disabled =
+            currentSlide === slides.length - 1;
+
+        const revealButton =
+            document.getElementById("revealButton");
+
+        if (revealButton) {
+
+            revealButton.addEventListener("click", () => {
+
+                const revealContent =
+                    document.getElementById("revealContent");
+
+                const isOpen =
+                    revealContent.classList.toggle("open");
+
+                revealButton.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                document.getElementById("revealSymbol").textContent =
+                    isOpen ? "−" : "＋";
+
+                adjustContent();
+
+                if (isOpen) {
+                    revealContent.scrollIntoView({
+                        block: "nearest",
+                        behavior: "smooth"
+                    });
+                }
+
+            });
+
+        }
+
+        requestAnimationFrame(adjustContent);
+
+        preloadNextImage();
+
+        updateIndex();
+
+    }
+
+    function getPresenterName(number) {
+
+        switch (number) {
+
+            case 1:
+                return config.presenter1;
+
+            case 2:
+                return config.presenter2;
+
+            case 3:
+                return config.presenter3;
+
+            default:
+                return "Los tres expositores";
+
+        }
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function previousSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    /* ==================================================
+       23. PRECARGA DE IMÁGENES
+    ================================================== */
+
+    function preloadNextImage() {
+
+        const next = slides[currentSlide + 1];
+
+        if (!next) {
+            return;
+        }
+
+        const photo = photos[next.photo] || photos.teamwork;
+
+        const image = new Image();
+
+        image.src =
+            `https://images.unsplash.com/photo-${photo.id}` +
+            "?auto=format&fit=crop&w=1300&q=85";
+    }
+
+    /* ==================================================
+       24. ÍNDICE Y SALTOS ENTRE SECCIONES
+    ================================================== */
+
+    function buildSectionSelect() {
+
+        const select = document.getElementById("sectionSelect");
+
+        const sections = [
+            ...new Set(slides.map(slide => slide.section))
+        ];
+
+        select.innerHTML = sections.map(section => `
+
+            <option value="${section}">
+                ${section}
+            </option>
+
+        `).join("");
+
+        select.addEventListener("change", event => {
+
+            const index = slides.findIndex(
+                slide => slide.section === event.target.value
+            );
+
+            showSlide(index);
+
+        });
+
+    }
+
+    function updateIndex() {
+
+        const indexList =
+            document.getElementById("indexList");
+
+        indexList.innerHTML = slides.map((slide, index) => `
+
+            <button
+                class="index-item ${index === currentSlide ? "active" : ""}"
+                data-slide="${index}">
+
+                <span class="index-number">
+
+                    ${String(index + 1).padStart(2, "0")}
+
+                </span>
+
+                <span style="flex:1">
+
+                    ${slide.title.replace(/<[^>]*>/g, "")}
+
+                    <small
+                        style="
+                            display:block;
+                            font-size:14px;
+                            color:var(--secundario);
+                            margin-top:4px
+                        ">
+
+                        ${slide.section}
+
+                    </small>
+
+                </span>
+
+                <small style="color:var(--secundario)">
+
+                    ${slide.minutes ? slide.minutes + " min" : "Anexo"}
+
+                </small>
+
+            </button>
+
+        `).join("");
+
+        indexList.querySelectorAll("[data-slide]")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    showSlide(Number(button.dataset.slide));
+
+                    closeModal("indexModal");
+
+                });
+
+            });
+    }
+
+    /* ==================================================
+       25. TEMPORIZADOR POR DIAPOSITIVA
+    ================================================== */
+
+    function updateTimer() {
+
+        const seconds = Math.abs(timerSeconds);
+
+        const minutes = Math.floor(seconds / 60);
+
+        const remainder = seconds % 60;
+
+        timerDisplay.textContent =
+            (timerSeconds < 0 ? "+" : "") +
+            String(minutes).padStart(2, "0") +
+            ":" +
+            String(remainder).padStart(2, "0");
+
+        timerDisplay.classList.toggle(
+            "over",
+            timerSeconds <= 0
+        );
+
+        timerButton.textContent =
+            timerRunning ? "Pausar" : "Iniciar";
+    }
+
+    function syncTimer() {
+
+        if (!timerRunning || timerEnd === null) {
+            return;
+        }
+
+        timerSeconds = Math.ceil(
+            (timerEnd - Date.now()) / 1000
+        );
+
+        updateTimer();
+    }
+
+    function toggleTimer() {
+
+        if (timerRunning) {
+
+            syncTimer();
+
+            clearInterval(timerInterval);
+
+            timerRunning = false;
+
+        } else {
+
+            timerEnd =
+                Date.now() + timerSeconds * 1000;
+
+            timerRunning = true;
+
+            timerInterval = setInterval(syncTimer, 250);
+
+        }
+
+        updateTimer();
+    }
+
+    function resetTimer() {
+
+        clearInterval(timerInterval);
+
+        timerRunning = false;
+
+        timerEnd = null;
+
+        timerSeconds =
+            (slides[currentSlide]?.minutes || 0) * 60;
+
+        updateTimer();
+    }
+
+    /* ==================================================
+       26. PANTALLA COMPLETA
+    ================================================== */
+
+    async function toggleFullscreen() {
+
+        try {
+
+            if (!document.fullscreenElement) {
+
+                await document.documentElement.requestFullscreen();
+
+            } else {
+
+                await document.exitFullscreen();
+
+            }
+
+        } catch {
+
+            alert(
+                "No se pudo activar la pantalla completa. " +
+                "Puede utilizar F11 en su navegador."
+            );
+
+        }
+
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+
+        document.getElementById("fullscreenButton").textContent =
+            document.fullscreenElement
+                ? "Salir de pantalla completa"
+                : "Pantalla completa";
+
+        resizePresentation();
+
+    });
+
+    /* ==================================================
+       27. VENTANAS DE ÍNDICE Y GUION
+    ================================================== */
+
+    function openModal(id) {
+
+        document.getElementById(id).classList.add("open");
+
+        const panel =
+            document.querySelector(`#${id} .modal-panel`);
+
+        panel.scrollTop = 0;
+
+    }
+
+    function closeModal(id) {
+
+        document.getElementById(id).classList.remove("open");
+
+    }
+
+    function showNotes() {
+
+        const slide = slides[currentSlide];
+
+        const plannedTime = slides
+            .slice(0, currentSlide)
+            .reduce((total, item) => total + item.minutes, 0);
+
+        document.getElementById("notesContent").innerHTML = `
+
+            <div class="eyebrow">
+
+                Diapositiva ${currentSlide + 1}
+
+            </div>
+
+            <h2
+                style="
+                    margin:16px 0;
+                    font-size:30px;
+                    color:var(--verde)
+                ">
+
+                ${slide.title}
+
+            </h2>
+
+            <p>
+
+                <strong>Responsable:</strong>
+                ${getPresenterName(slide.presenter)}
+
+            </p>
+
+            <p>
+
+                <strong>Minuto previsto:</strong>
+                ${plannedTime} – ${plannedTime + slide.minutes}
+
+            </p>
+
+            <p>${slide.notes}</p>
+
+            <hr
+                style="
+                    border:0;
+                    border-top:1px solid var(--borde);
+                    margin:22px 0
+                ">
+
+        `;
+
+        openModal("notesModal");
+    }
+
+    /* ==================================================
+       28. CONTROLES DE TECLADO
+
+       Flecha derecha / Espacio: siguiente
+       Flecha izquierda: anterior
+       Inicio: primera diapositiva
+       Fin: última diapositiva
+       F: pantalla completa
+       I: índice
+       G: guion
+       T: iniciar o pausar temporizador
+       R: revelar respuesta
+       Escape: cerrar ventanas
+    ================================================== */
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+            closeModal("indexModal");
+
+            closeModal("notesModal");
+
+            return;
+
+        }
+
+        const modalOpen =
+            document.querySelector(".modal.open");
+
+        if (modalOpen) {
+            return;
+        }
+
+        const tag =
+            document.activeElement?.tagName || "";
+
+        if (
+            ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"]
+                .includes(tag)
+        ) {
+            return;
+        }
+
+        switch (event.key) {
+
+            case "ArrowRight":
+            case "PageDown":
+            case " ":
+
+                event.preventDefault();
+
+                nextSlide();
+
+                break;
+
+            case "ArrowLeft":
+            case "PageUp":
+
+                event.preventDefault();
+
+                previousSlide();
+
+                break;
+
+            case "Home":
+
+                event.preventDefault();
+
+                showSlide(0);
+
+                break;
+
+            case "End":
+
+                event.preventDefault();
+
+                showSlide(slides.length - 1);
+
+                break;
+
+            case "f":
+            case "F":
+
+                toggleFullscreen();
+
+                break;
+
+            case "i":
+            case "I":
+
+                openModal("indexModal");
+
+                break;
+
+            case "g":
+            case "G":
+
+                showNotes();
+
+                break;
+
+            case "t":
+            case "T":
+
+                toggleTimer();
+
+                break;
+
+            case "r":
+            case "R":
+
+                document.getElementById("revealButton")?.click();
+
+                break;
+
+        }
+
+    });
+
+    /* ==================================================
+       29. EVENTOS DE INTERFAZ
+    ================================================== */
+
+    document.getElementById("previousButton")
+        .addEventListener("click", event => {
+
+            previousSlide();
+
+            event.currentTarget.blur();
+
+        });
+
+    document.getElementById("nextButton")
+        .addEventListener("click", event => {
+
+            nextSlide();
+
+            event.currentTarget.blur();
+
+        });
+
+    document.getElementById("fullscreenButton")
+        .addEventListener("click", event => {
+
+            toggleFullscreen();
+
+            event.currentTarget.blur();
+
+        });
+
+    document.getElementById("indexButton")
+        .addEventListener("click", () => {
+
+            openModal("indexModal");
+
+        });
+
+    document.getElementById("notesButton")
+        .addEventListener("click", showNotes);
+
+    timerButton.addEventListener("click", event => {
+
+        toggleTimer();
+
+        event.currentTarget.blur();
+
+    });
+
+    document.getElementById("resetTimer")
+        .addEventListener("click", event => {
+
+            resetTimer();
+
+            event.currentTarget.blur();
+
+        });
+
+    document.querySelectorAll("[data-close]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                closeModal(button.dataset.close);
+
+                button.blur();
+
+            });
+
+        });
+
+    document.querySelectorAll(".modal")
+        .forEach(modal => {
+
+            modal.addEventListener("click", event => {
+
+                if (event.target === modal) {
+
+                    closeModal(modal.id);
+
+                }
+
+            });
+
+        });
+
+    /* ==================================================
+       30. INICIALIZACIÓN
+
+       RECOMENDACIONES PARA MICROSOFT TEAMS:
+
+       1. Guardar este archivo como index.html.
+       2. Abrirlo en Microsoft Edge o Google Chrome.
+       3. Verificar las imágenes y los dos videos.
+       4. Editar los nombres de los otros expositores.
+       5. Activar pantalla completa o presionar F11.
+       6. Compartir la pantalla en Microsoft Teams.
+       7. Activar "Incluir sonido" para los videos.
+       8. Utilizar las flechas para navegar.
+
+       La presentación funciona sin bibliotecas externas.
+       Internet es necesario para las fotografías,
+       las referencias y los videos de YouTube.
+
+       Los tiempos son orientativos. La navegación
+       es manual y no cambia las diapositivas por tiempo.
+    ================================================== */
+
+    document.getElementById("brandIcon").innerHTML =
+        svg("book", 28);
+
+    document.getElementById("indexButton").innerHTML =
+        svg("file", 19) + " Índice";
+
+    document.getElementById("notesButton").innerHTML =
+        svg("book", 19) + " Guion";
+
+    buildSectionSelect();
+
+    resizePresentation();
+
+    showSlide(0);
+
+    const totalDuration = slides.reduce(
+        (total, slide) => total + slide.minutes,
+        0
+    );
+
+    console.info(
+        "Diapositivas totales:",
+        slides.length
+    );
+
+    console.info(
+        "Duración planificada:",
+        totalDuration,
+        "minutos"
+    );
+
+</script>
+
+</body>
+</html>
